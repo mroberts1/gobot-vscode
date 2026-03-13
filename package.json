@@ -1,0 +1,67 @@
+{
+  "name": "gobot-vscode",
+  "displayName": "GoBot Chat Extension",
+  "description": "Chat with your GoBot AI assistant from your IDE",
+  "version": "0.1.0",
+  "publisher": "gobot",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["AI", "Chat"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [{
+        "id": "gobot-sidebar",
+        "title": "GoBot",
+        "icon": "media/gobot-icon.svg"
+      }]
+    },
+    "views": {
+      "gobot-sidebar": [{
+        "type": "webview",
+        "id": "gobot.chatView",
+        "name": "Chat"
+      }]
+    },
+    "commands": [
+      { "command": "gobot.sendSelection", "title": "Ask GoBot about this", "category": "GoBot" },
+      { "command": "gobot.openChat", "title": "Open GoBot Chat", "category": "GoBot" }
+    ],
+    "menus": {
+      "editor/context": [{
+        "command": "gobot.sendSelection",
+        "when": "editorHasSelection",
+        "group": "gobot"
+      }]
+    },
+    "configuration": {
+      "title": "GoBot",
+      "properties": {
+        "gobot.botName": {
+          "type": "string",
+          "default": "GoBot",
+          "description": "Display name for your bot (used in UI messages)"
+        },
+        "gobot.botUrl": {
+          "type": "string",
+          "default": "http://localhost:3001",
+          "description": "URL of the GoBot instance (local or VPS)"
+        },
+        "gobot.gatewaySecret": {
+          "type": "string",
+          "default": "",
+          "description": "GATEWAY_SECRET from .env (if set for VPS)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}
